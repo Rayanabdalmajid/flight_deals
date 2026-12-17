@@ -1,0 +1,49 @@
+from pprint import pprint
+from data_manager import DataManager
+from flight_search import FlightSearch
+from datetime import datetime, timedelta
+from flight_data import cheapest_flight
+import requests_cache
+from notification_manager import NotificationManager
+
+
+requests_cache.install_cache(
+    "flight_search_cache",
+    urls_expire_after = {
+        ".sheety.co": requests_cache.DO_NOT_CACHE,
+        "*": 3600,
+    }
+)
+
+
+data_manager = DataManager()
+sheet_data = data_manager.check_flight()
+pprint(sheet_data)
+
+today = datetime.now()
+tomorrow = today + timedelta(days=1)
+six_month_from_today = today + timedelta(days=182)
+
+search_flight = FlightSearch()
+
+for destination in sheet_data:
+
+    my_flights = search_flight.get_flight(
+        departure="CAI",
+        arrival= destination["iataCode"],
+        out_date=tomorrow.strftime("%Y-%m-%d"),
+        return_date=six_month_from_today.strftime("%Y-%m-%d")
+    )
+
+    cheap_flight = cheapest_flight(data=my_flights)
+    if cheap_flight is not None:
+        data_manager.update_price(destination["id"], cheap_flight.price)
+        message = (f"flight from {cheap_flight.departure} "
+              f"to {cheap_flight.arrival} on {cheap_flight.out_date.split(" ")[0]} for {cheap_flight.price} USD")
+        notification = NotificationManager()
+        notification.send_email(message)
+
+
+
+
+
