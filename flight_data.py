@@ -9,7 +9,7 @@ class FlightData:
 def cheapest_flight(data):
     if data is None or (not data.get("best_flights") and not data.get("other_flights")):
         print("No flights found")
-        return None
+        return FlightData("N/A", "N/A", "N/A", "N/A", "N/A")
 
     else:
 
@@ -25,14 +25,17 @@ def cheapest_flight(data):
 
 
         for flight in all_flights:
-            price = flight["price"]
+            try:
+                price = flight["price"]
+            except KeyError:
+                print("No price data found")
+                continue
             if price < lowest_price:
                 lowest_price = price
                 departure = flight["flights"][0]["departure_airport"]["id"]
                 arrival = flight["flights"][0]["arrival_airport"]["id"]
-                out_date = flight["flights"][0]["departure_airport"]["time"]
+                out_date = flight["flights"][0]["departure_airport"]["time"].split(" ")[0]
+                cheapest_flight = FlightData(lowest_price,departure,arrival,out_date)
 
-
-        cheapest_flight = FlightData(lowest_price,departure,arrival,out_date)
         return cheapest_flight
 
