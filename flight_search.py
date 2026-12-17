@@ -26,7 +26,7 @@ class FlightSearch:
         response = requests.get(url=serp_endpoint, params=parameters)
 
         if response.status_code != 200:
-            print("unsuccessful request")
+            print(f"check_flight() status code: {response.status_code}")
             return None
 
 
