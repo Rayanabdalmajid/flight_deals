@@ -12,7 +12,7 @@ class FlightSearch:
     def __init__(self):
         self.api_key = os.environ["SERP_API_KEY"]
 
-    def get_flight(self, departure, arrival, out_date, return_date):
+    def check_flight(self, departure, arrival, out_date, return_date):
 
         parameters = {
         "engine": "google_flights",
