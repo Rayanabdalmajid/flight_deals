@@ -17,7 +17,7 @@ requests_cache.install_cache(
 
 
 data_manager = DataManager()
-sheet_data = data_manager.check_flight()
+sheet_data = data_manager.get_destination_data()
 pprint(sheet_data)
 
 today = datetime.now()
@@ -29,7 +29,7 @@ search_flight = FlightSearch()
 
 for destination in sheet_data:
 
-    my_flights = search_flight.get_flight(
+    my_flights = search_flight.check_flight(
         departure="CAI",
         arrival= destination["iataCode"],
         out_date=tomorrow.strftime("%Y-%m-%d"),
