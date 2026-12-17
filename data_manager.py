@@ -16,7 +16,7 @@ class DataManager:
 
 
 
-    def check_flight(self):
+    def get_destination_data(self):
         response = requests.get(url=sheety_endpoint, auth=self.basic)
         data = response.json()
         self.destination_data = data["prices"]
