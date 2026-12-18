@@ -37,10 +37,11 @@ for destination in sheet_data:
     )
 
     cheap_flight = cheapest_flight(data=my_flights)
+    print(f"{cheap_flight.arrival}: {cheap_flight.price}")
     if cheap_flight.price != "N/A" and cheap_flight.price < destination["lowestPrice"]:
-        data_manager.update_price(destination["id"], cheap_flight.price)
         message = f"Only ${cheap_flight.price} to travel from {cheap_flight.departure} to {cheap_flight.arrival} from {cheap_flight.out_date} to {cheap_flight.return_date}"
         print(message)
+        data_manager.update_price(destination["id"], cheap_flight.price)
         notification.send_email(message)
 
 
