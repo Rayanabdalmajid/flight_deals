@@ -7,13 +7,13 @@ import requests_cache
 from notification_manager import NotificationManager
 
 
-requests_cache.install_cache(
-    "flight_search_cache",
-    urls_expire_after = {
-        ".sheety.co": requests_cache.DO_NOT_CACHE,
-        "*": 3600,
-    }
-)
+# requests_cache.install_cache(
+#     "flight_search_cache",
+#     urls_expire_after = {
+#         ".sheety.co": requests_cache.DO_NOT_CACHE,
+#         "*": 3600,
+#     }
+# )
 
 
 data_manager = DataManager()
