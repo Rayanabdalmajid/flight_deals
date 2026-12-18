@@ -19,6 +19,7 @@ requests
 requests-cache
 python-dotenv
 
+uncomment (requests_cache.install_cache) before running the program
 Run main.py.
 
 ## Notes
