@@ -5,7 +5,8 @@ from requests.auth import HTTPBasicAuth
 
 load_dotenv()
 
-sheety_endpoint = "https://api.sheety.co/f7b642d6d2aa8e05dabe5017149de8e9/flights/prices"
+sheety_prices_endpoint = os.environ["ADD YOUR SHEETY PRICES ENDPOINT"]
+sheety_users_endpoin = os.environ["ADD YOUR SHEETY USERS ENDPOINT"]
 
 class DataManager:
     def __init__(self):
@@ -31,3 +32,8 @@ class DataManager:
         update_response = requests.put(url=f"{sheety_endpoint}/{row_id}", json=new_data, auth=self.basic )
         print(update_response.status_code)
         print(update_response.text)
+
+    def get_customer_emails(self):
+        response = requests.get(url=sheety_users_endpoint,auth=self.basic)
+        customers_data = response.json()['users']
+        return customers_data
